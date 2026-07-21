@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sorry 😅</title>
+<style>
+body{
+  font-family:Arial,sans-serif;
+  text-align:center;
+  background:linear-gradient(45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+  height:100vh;
+  overflow:hidden;
+}
+.box{
+  margin-top:80px;
+}
+button{
+  padding:15px 25px;
+  margin:10px;
+  font-size:18px;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+}
+#yes{background:#4CAF50;color:white;}
+#no{background:#ff4d4d;color:white;position:absolute;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h1>😅 Oye Suno...</h1>
+<h2>Mujhse galti ho gayi... Maaf karogi? 🥺</h2>
+
+<button id="yes" onclick="nextStep()">Haan 😌</button>
+<button id="no" onmouseover="move()">Bilkul Nahi 😏</button>
+
+<p id="msg"></p>
+</div>
+
+<script>
+function move(){
+let b=document.getElementById("no");
+b.style.left=Math.random()*80+"%";
+b.style.top=Math.random()*80+"%";
+}
+
+let step=0;
+const msgs=[
+"Achha... pakka? 😁",
+"Ek baar aur soch lo 🤭",
+"Free chocolate bhi milegi 🍫",
+"Last chance 😂",
+"Yayyy! Mujhe pata tha tum maan jaogi ❤️"
+];
+
+function nextStep(){
+document.getElementById("msg").innerHTML=msgs[step];
+if(step<msgs.length-1) step++;
+}
+</script>
+
+</body>
+</html>
